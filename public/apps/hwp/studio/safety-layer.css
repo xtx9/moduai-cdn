@@ -1,0 +1,103 @@
+/* 파일명: public/hwp/studio/safety-layer.css */
+/* 목적: "안전한 사용" 메뉴를 누르면 띄우는 안내 레이어 스타일. 스튜디오 번들 CSS를 덮어쓰지 않는다. */
+
+/* 메뉴바의 다른 항목(.menu-title)과 같은 모양을 쓰므로 별도 규칙이 필요 없다.
+   포커스 표시만 추가한다(키보드 사용자를 위해 role=button/tabindex 적용). */
+.safety-menu-title:focus-visible {
+  outline: 2px solid var(--accent-primary, #6182d6);
+  outline-offset: -2px;
+}
+
+.safety-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.safety-layer[hidden] {
+  display: none !important;
+}
+
+.safety-layer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(32, 33, 36, 0.42);
+}
+
+.safety-layer__panel {
+  position: relative;
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--ui-border, silver);
+  border-radius: 10px;
+  background: var(--ui-surface, #fff);
+  color: var(--ui-text, #333);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  font-family: inherit;
+}
+
+.safety-layer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.safety-layer__head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.safety-layer__close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.safety-layer__close:hover {
+  background: var(--ui-hover, #e0e0e0);
+  border-color: var(--ui-border, silver);
+}
+
+.safety-layer__body {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.safety-layer__lead {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ui-accent-bg, #e7eaf4);
+  color: var(--color-primary-dark, #335095);
+  font-weight: 700;
+}
+
+.safety-layer__body ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.safety-layer__body li {
+  margin: 4px 0;
+}
+
+.safety-layer__tip {
+  margin: 0;
+  color: var(--ui-text-secondary, #555);
+}
