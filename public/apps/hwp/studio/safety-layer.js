@@ -1,4 +1,4 @@
-/* 파일명: public/hwp/studio/safety-layer.js */
+/* 파일명: public/apps/hwp/studio/safety-layer.js */
 /* 목적: "안전한 사용" 메뉴 클릭 시 안내 레이어를 열고 닫는다. 스튜디오 번들에 없는 커맨드이므로
         번들의 메뉴 이벤트를 가로채지 않도록 캡처 단계에서 전파를 멈춘다. */
 
